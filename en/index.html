@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | web-apps.tech</title>
+<meta name="description" content="Privacy policy for Kanaria and Wherebook.">
+<link rel="alternate" hreflang="ja" href="https://privacy.web-apps.tech/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="/" lang="ja" hreflang="ja">日本語</a></p>
+<h1>Privacy Policy</h1>
+<p class="meta">Effective: December 6, 2026 / Last updated: December 6, 2026</p>
+
+<p>This policy explains how the following iOS apps (the "Apps"), provided by Masahiro Nomiya (nasa9084; the "Developer"), handle your information.</p>
+<ul>
+<li><a href="#kanaria">Kanaria</a> (a Japanese keyboard)</li>
+<li><a href="#wherebook">Wherebook</a> (a log of where you have been)</li>
+</ul>
+
+<div class="summary">
+<p>The Apps do not send your information to the Developer. Your data is stored on your device. The only data that leaves the device is the backup that Wherebook sends to your own Google Drive, and only if you turn on automatic backup.</p>
+</div>
+
+<h2 id="basics">1. Basic principles</h2>
+<ul>
+<li>The Apps store their data on your device. The Developer does not receive your personal information through the Apps, and runs no servers for the Apps.</li>
+<li>Only if you turn on automatic backup in Wherebook (<a href="#wherebook-backup">2.2</a>), backups are sent to your own Google Drive.</li>
+<li>The Apps contain no third-party SDKs for advertising, analytics, or crash reporting.</li>
+<li>The Apps do not track you.</li>
+<li>The Apps have no account registration of their own.</li>
+</ul>
+
+<h2 id="apps">2. How each app handles information</h2>
+
+<h3 id="kanaria">2.1 Kanaria</h3>
+<div class="table">
+<table>
+<thead><tr><th>Information</th><th>Where it is stored</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Text you type</td><td>Not stored (processed on the device for conversion)</td><td>Kana-kanji conversion</td></tr>
+<tr><td>Conversion learning (which candidates you chose)</td><td>On the device (the keyboard's storage)</td><td>Ordering candidates to suit you</td></tr>
+<tr><td>Registered words, snippets, and settings</td><td>On the device (storage shared by the app and the keyboard)</td><td>Showing candidates, entering snippets, and configuring the keyboard</td></tr>
+<tr><td>Keyboard log</td><td>On the device</td><td>Investigating problems</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>All kana-kanji conversion, including the optional neural conversion (Zenzai), runs on the device. The keyboard makes no network requests for conversion.</li>
+<li>The keyboard log never contains the text you type. It contains things such as event counts, the type of the text field, and memory usage.</li>
+<li>Kanaria can enter and convert text without Full Access. Allowing Full Access enables these features:
+<ul>
+<li>Key click sounds</li>
+<li>"Enter clipboard" (types the copied text as if you had typed it on the keys). The clipboard contents are read only when you tap this button.</li>
+<li>Writing the keyboard log</li>
+</ul>
+</li>
+<li>Even with Full Access allowed, Kanaria makes no network requests and does not send what you type off the device.</li>
+</ul>
+
+<h3 id="wherebook">2.2 Wherebook</h3>
+<div class="table">
+<table>
+<thead><tr><th>Information</th><th>Where it is stored</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Location (latitude, longitude, time, and related data about your movement)</td><td>On the device (the app's storage)</td><td>Letting you look back on your own movement by map and by time</td></tr>
+<tr><td>Settings</td><td>On the device</td><td>Options such as how finely to record, and the destination and schedule of automatic backups</td></tr>
+<tr><td>Google account connection data (access tokens, etc.)</td><td>On the device (Keychain)</td><td>Sending automatic backups to your Google Drive (only if automatic backup is turned on)</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>To keep recording your movement, Wherebook collects location while the app is not open (in the background). For this reason it asks for "Always" location access.</li>
+<li>Location data is stored on the device and is not sent to the Developer. It leaves the device only through the automatic backup described below and through backups you export yourself.</li>
+<li>You can change or revoke location access at any time in the iOS Settings app. Once revoked, no new records are made.</li>
+<li>Exporting a backup saves a file to a destination you choose. You pick the destination yourself, and you manage the file after it is saved.</li>
+</ul>
+
+<h4 id="wherebook-backup">Automatic backup to Google Drive</h4>
+<ul>
+<li>This feature runs only if you turn it on in the settings and sign in with your Google account. If you do not turn it on, Wherebook makes no network requests.</li>
+<li>When it is on, Wherebook sends a backup of your location records to the folder you specify in your own Google Drive, as often as you choose.</li>
+<li>Backups go directly from your device to Google. They do not pass through any server of the Developer. The Developer cannot see the contents of your backups or your Google account information.</li>
+<li>In your Google Drive, Wherebook only creates the backup folder and saves or updates backup files. It does not read or use files in your Google Drive for any other purpose.</li>
+<li>Google account connection data is stored only in the Keychain on your device.</li>
+<li>Wherebook's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+<li>You can disconnect at any time in Wherebook's settings, or under "Third-party apps &amp; services" in your Google Account.</li>
+<li>Backups saved to Google Drive are stored by Google under Google's privacy policy.</li>
+</ul>
+
+<h2 id="third-parties">3. Sharing with third parties</h2>
+<p>The Developer does not receive your information and therefore does not share it with any third party. Wherebook's automatic backup saves data to your own Google Drive at your own direction.</p>
+
+<h2 id="apple">4. Information collected by Apple</h2>
+<p>If you have turned on "Share With App Developers" in the iOS settings, or if you use a TestFlight build, Apple may collect crash logs and usage statistics and provide them to the Developer. This information is handled under Apple's privacy policy. The Developer receives it in a form that does not identify you and uses it only to fix problems. You can turn sharing off in Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements.</p>
+
+<h2 id="retention">5. Retention and deletion</h2>
+<ul>
+<li>The Apps' data stays on your device until you delete it.</li>
+<li>What you can delete inside the apps: Kanaria's conversion learning, registered words, and snippets; Wherebook's location records (all of them, or those older than one year).</li>
+<li>Deleting an app removes all data that app stored on the device.</li>
+<li>Backup files you exported, and automatic backups saved to Google Drive, remain after the app is deleted. Delete them yourself where they are saved (for example, in Google Drive).</li>
+<li>The Developer holds none of your data, so there is nothing to request deletion of from the Developer.</li>
+</ul>
+
+<h2 id="children">6. Children</h2>
+<p>The Apps do not collect personal information from users of any age.</p>
+
+<h2 id="changes">7. Changes to this policy</h2>
+<p>This policy may be updated as features are added or changed. When it is updated, the "Last updated" date on this page changes. If the handling of information changes significantly, you will be told in advance in the app or on this page.</p>
+
+<h2 id="contact">8. Contact</h2>
+<address>
+Operator: Masahiro Nomiya (nasa9084)<br>
+Contact: <a href="mailto:web-apps-tech@googlegroups.com">web-apps-tech@googlegroups.com</a>
+</address>
+
+<p class="meta">This page is a translation. If the Japanese and English versions differ, the <a href="/">Japanese version</a> takes precedence.</p>
+</main>
+<footer>&copy; 2026 Masahiro Nomiya (nasa9084)</footer>
+</body>
+</html>
