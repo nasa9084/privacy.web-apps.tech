@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プライバシーポリシー | web-apps.tech</title>
-<meta name="description" content="Kanaria・Wherebook のプライバシーポリシー。">
+<meta name="description" content="Kanaria・Wherebook・Gaudget のプライバシーポリシー。">
 <link rel="alternate" hreflang="en" href="https://privacy.web-apps.tech/en/">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -12,22 +12,24 @@
 <main>
 <p class="lang"><a href="/en/" lang="en" hreflang="en">English</a></p>
 <h1>プライバシーポリシー</h1>
-<p class="meta">制定日: 2026年12月6日 / 最終更新日: 2026年12月8日</p>
+<p class="meta">制定日: 2026年12月6日 / 最終更新日: 2026年12月13日</p>
 
 <p>野宮壮大（nasa9084。以下「開発者」）が提供する次の iOS アプリ（以下「本アプリ」）での、利用者の情報の扱いを説明します。</p>
 <ul>
 <li><a href="#kanaria">Kanaria</a>（日本語入力キーボード）</li>
 <li><a href="#wherebook">Wherebook</a>（移動の記録）</li>
+<li><a href="#gaudget">Gaudget</a>（Prometheus の値を表示するウィジェット）</li>
 </ul>
 
 <div class="summary">
-<p>本アプリは、利用者の情報を開発者へ送りません。データは利用者の端末の中に保存します。端末の外へ出るのは、Wherebook で利用者が自動バックアップを有効にしたときに、利用者自身の Google Drive または iCloud Drive へ送るバックアップだけです。</p>
+<p>本アプリは、利用者の情報を開発者へ送りません。データは利用者の端末の中に保存します。端末の外へ出るのは、Wherebook で利用者が自動バックアップを有効にしたときに、利用者自身の Google Drive または iCloud Drive へ送るバックアップと、Gaudget が値を取得するために、利用者が登録したサーバーへ送る問い合わせだけです。</p>
 </div>
 
 <h2 id="basics">1. 基本方針</h2>
 <ul>
 <li>本アプリのデータは、利用者の端末の中に保存します。開発者は、本アプリを通じて利用者の個人情報を受け取りません。開発者は、本アプリのためのサーバーを持っていません。</li>
 <li>Wherebook の自動バックアップ（<a href="#wherebook-backup">2.2</a>）を利用者が有効にしたときだけ、バックアップを利用者自身の Google Drive または iCloud Drive へ送ります。</li>
+<li>Gaudget は、利用者が登録したサーバーから値を取得するために、そのサーバーとだけ通信します（<a href="#gaudget">2.3</a>）。</li>
 <li>本アプリは、広告、アクセス解析、クラッシュ収集のための外部のプログラム（SDK）を含みません。</li>
 <li>本アプリは、利用者を追跡しません。</li>
 <li>本アプリ独自のアカウント登録はありません。</li>
@@ -99,8 +101,27 @@
 <li>iCloud Drive に保存されたバックアップは、Apple のプライバシーポリシーに従って Apple が保管します。</li>
 </ul>
 
+<h3 id="gaudget">2.3 Gaudget</h3>
+<div class="table">
+<table>
+<thead><tr><th>情報</th><th>保存する場所</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>サーバーの設定（名前、URL、認証の方式）とパネルの設定（クエリ、表示の設定）</td><td>端末の中（アプリとウィジェットで共有する領域）</td><td>値の取得と表示</td></tr>
+<tr><td>サーバーのパスワード、トークン、Cloudflare Access のシークレット</td><td>端末の中（キーチェーン。ほかの端末や iCloud には同期しません）</td><td>登録したサーバーへの接続</td></tr>
+<tr><td>サーバーから取得した値</td><td>端末の中（アプリとウィジェットで共有する領域）</td><td>アプリとウィジェットでの表示</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Gaudget が通信するのは、利用者が登録したサーバーだけです。そのサーバーへ、パネルのクエリと、利用者が設定した認証情報を送ります。サーバーが受け取った情報は、そのサーバーの運営者（利用者自身や、Grafana Cloud などのサービス）の方針に従って扱われます。</li>
+<li>はじめから入っているデモ用のサーバーは、通信せずに端末の中で値を作ります。</li>
+<li>家の中のサーバーにつなぐために、ローカルネットワークへのアクセスの許可を求めることがあります。許可は iOS の「設定」からいつでも変更できます。</li>
+<li>アプリ内課金（パネル無制限）の購入は Apple が処理します。開発者は、利用者の支払いの情報を受け取りません。</li>
+<li>設定の「フィードバックを送る」を押すと、ブラウザで開発者のフィードバックのフォーム（Tally）を開きます。このとき、アプリの版、iOS の版、機種名がフォームに入ります。開発者に届くのは、利用者がフォームを送信したときの、その内容だけです。フォームに入力した内容は、Tally のプライバシーポリシーに従って Tally が保管します。</li>
+</ul>
+
 <h2 id="third-parties">3. 第三者への提供</h2>
-<p>開発者は、利用者の情報を受け取らないため、第三者へ提供することもありません。Wherebook の自動バックアップは、利用者自身の指示で、利用者自身の Google Drive または iCloud Drive へ保存するものです。</p>
+<p>開発者は、利用者の情報を受け取らないため、第三者へ提供することもありません。Wherebook の自動バックアップは、利用者自身の指示で、利用者自身の Google Drive または iCloud Drive へ保存するものです。Gaudget の通信は、利用者自身が登録したサーバーへのものです。Gaudget のフィードバックのフォームで利用者が送った内容は、不具合の修正と機能の改善にだけ使い、第三者へ提供しません。</p>
 
 <h2 id="apple">4. Apple が集める情報</h2>
 <p>利用者が iOS の設定で「App デベロッパと共有」を有効にしている場合、または TestFlight 版を使っている場合、Apple がクラッシュの記録や利用状況の統計を集め、開発者に提供することがあります。この情報は Apple のプライバシーポリシーに従って扱われます。開発者は個人を特定できない形で受け取り、不具合の修正にだけ使います。共有は、iOS の「設定」→「プライバシーとセキュリティ」→「解析と改善」で止められます。</p>
@@ -111,7 +132,7 @@
 <li>アプリの中で消せるもの: Kanaria の変換の学習・登録した単語・定型文、Wherebook の移動の記録（すべて、または 1 年より前の分）。</li>
 <li>アプリを削除すると、そのアプリが端末の中に保存したデータはすべて消えます。</li>
 <li>利用者が書き出したバックアップのファイルと、Google Drive・iCloud Drive に保存された自動バックアップは、アプリを削除しても残ります。保存した場所（Google Drive、iCloud Drive など）で利用者自身が削除してください。</li>
-<li>開発者は利用者のデータを持っていないため、開発者への削除の依頼は必要ありません。</li>
+<li>開発者は利用者のデータを持っていないため、開発者への削除の依頼は必要ありません。Gaudget のフィードバックのフォームで送った内容を消したいときは、<a href="#contact">8</a> の連絡先へお知らせください。</li>
 </ul>
 
 <h2 id="children">6. お子様の利用</h2>
