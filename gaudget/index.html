@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaudget: How to use | web-apps.tech</title>
+<meta name="description" content="How to set up Gaudget, an iPhone app that shows PromQL query results in Home Screen and Lock Screen widgets.">
+<link rel="alternate" hreflang="ja" href="https://privacy.web-apps.tech/gaudget/ja/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="/gaudget/ja/" lang="ja" hreflang="ja">日本語</a></p>
+<h1>Gaudget: How to use</h1>
+<p class="meta">For Gaudget 1.0 / Last updated: December 19, 2026</p>
+
+<p>Gaudget shows the results of your PromQL queries in iPhone widgets, on the Home Screen and the Lock Screen. It works with any server that has a Prometheus-compatible HTTP API, such as Prometheus, Grafana Cloud, Thanos, VictoriaMetrics and Mimir.</p>
+
+<div class="summary">
+<p><a href="https://apps.apple.com/app/id6846468329">Get Gaudget on the App Store</a> (free, with an optional one-time purchase). Requires iOS 17 or later.</p>
+</div>
+
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#servers">Adding a server</a></li>
+<li><a href="#panels">Creating a panel</a></li>
+<li><a href="#widgets">Adding widgets</a></li>
+<li><a href="#refresh">How often values refresh</a></li>
+<li><a href="#free-paid">Free and paid</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#feedback">Feedback and support</a></li>
+</ul>
+
+<h2 id="quick-start">Quick start</h2>
+<p>On first launch, Gaudget has a <strong>Demo</strong> server and three sample panels (CPU Usage, Free Disk and Requests/sec). The demo makes no network requests, so you can try the widgets before connecting anything.</p>
+<ol>
+<li>Add your server: tap <strong>Settings</strong> (the gear) → <strong>Servers</strong> → <strong>+</strong>.</li>
+<li>Add a panel: on the Panels screen, tap <strong>+</strong>, pick your server, type a PromQL query and tap <strong>Run</strong> to check it.</li>
+<li>Add a widget: touch and hold the Home Screen, tap <strong>+</strong>, choose <strong>Gaudget</strong>, then touch and hold the widget, tap <strong>Edit Widget</strong> and choose your panel.</li>
+</ol>
+<p>On wide screens, the app shows panels and servers together in a sidebar, with a <strong>+</strong> next to each section.</p>
+<!-- Screenshot placeholder: Home Screen with a small (Stat with graph) and a medium (Table) widget -->
+
+<h2 id="servers">Adding a server</h2>
+<p>Open <strong>Settings → Servers</strong> and tap <strong>+</strong>. You can also choose <strong>Add New Server…</strong> from the Server menu while editing a panel. Give the server a name (for example "Home Lab"), then choose how to connect under <strong>Connect To</strong>.</p>
+
+<h3 id="grafana-cloud">Grafana Cloud</h3>
+<p>Choose <strong>Grafana Cloud</strong> and fill in three fields. Gaudget reads your data through Grafana's data source proxy, so you don't need the Prometheus instance ID or a separate access policy token.</p>
+<div class="table">
+<table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Stack</td><td>Your stack's name, the part before <code>.grafana.net</code>. Pasting <code>myname.grafana.net</code> or the stack's URL also works.</td></tr>
+<tr><td>Data Source UID</td><td>Open the Prometheus data source's settings in Grafana (Connections → Data sources). The UID is the end of that page's URL. You can paste the whole URL.</td></tr>
+<tr><td>Token</td><td>A service account token. In Grafana, go to <strong>Administration → Service accounts</strong>, create a service account with the <strong>Viewer</strong> role, and add a token to it. It starts with <code>glsa_</code>.</td></tr>
+</table>
+</div>
+
+<h3 id="custom-url">Any Prometheus-compatible server</h3>
+<p>Choose <strong>Enter a URL</strong> and enter the base URL of the HTTP API, <strong>up to just before <code>/api/v1</code></strong>. Gaudget calls <code>/api/v1/query</code>, <code>/api/v1/query_range</code> and <code>/api/v1/status/buildinfo</code> under it. If you paste a URL that ends in <code>/api/v1</code>, Gaudget removes that part.</p>
+<div class="table">
+<table>
+<tr><th>Server</th><th>Example URL</th></tr>
+<tr><td>Prometheus</td><td><code>https://prometheus.example.com</code></td></tr>
+<tr><td>Prometheus at home (HTTP)</td><td><code>http://192.168.1.10:9090</code></td></tr>
+<tr><td>Behind a path prefix</td><td><code>https://example.com/prometheus</code></td></tr>
+<tr><td>Grafana Cloud's Prometheus endpoint, directly</td><td><code>https://prometheus-prod-XX-….grafana.net/api/prom</code> with Basic Auth (instance ID and an access policy token)</td></tr>
+</table>
+</div>
+<p><strong>About http://:</strong> plain HTTP works only for servers on your local network: IP addresses, names without a dot (such as <code>http://prometheus:9090</code>), and <code>.local</code> names. Every other host needs <code>https://</code>. The first time you connect to a server on your network, iOS asks for permission to use the local network. If you denied it, turn it back on in iOS <strong>Settings → Privacy &amp; Security → Local Network → Gaudget</strong>.</p>
+
+<h4 id="auth">Authentication</h4>
+<ul>
+<li><strong>None</strong>: no credentials.</li>
+<li><strong>Basic Auth</strong>: a username and a password or token.</li>
+<li><strong>Bearer Token</strong>: sent as <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+</ul>
+<p>If the server is behind <strong>Cloudflare Access</strong>, turn on the Cloudflare Access switch and enter a service token's <strong>Client ID</strong> and <strong>Client Secret</strong>. Gaudget sends them as the <code>CF-Access-Client-Id</code> and <code>CF-Access-Client-Secret</code> headers. You can use it together with Basic Auth or a bearer token. Make sure your Access policy has a Service Auth rule that allows the token.</p>
+
+<h4 id="test">Test Connection</h4>
+<p>Tap <strong>Test Connection</strong> before saving. Gaudget reads <code>/api/v1/status/buildinfo</code> and shows "Connected" with the server's version, or the reason it failed.</p>
+
+<h2 id="panels">Creating a panel</h2>
+<p>A panel is one PromQL query and how to show its result. On the Panels screen, tap <strong>+</strong>.</p>
+
+<h3 id="query">Query</h3>
+<p>Enter a PromQL query and tap <strong>Run</strong> to see the value it returns now. Gaudget shows the <strong>first series</strong> of the result, so queries that return a single number, such as <code>sum(…)</code> or <code>avg(…)</code>, work best. Queries that return a string can't be shown.</p>
+<p>Some examples (they use node_exporter metrics):</p>
+<div class="table">
+<table>
+<tr><th>Panel</th><th>Query</th><th>Unit</th></tr>
+<tr><td>CPU usage</td><td><code>100 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100</code></td><td>% (0–100)</td></tr>
+<tr><td>Free disk</td><td><code>node_filesystem_avail_bytes{mountpoint="/"}</code></td><td>Bytes</td></tr>
+<tr><td>Requests per second, by instance</td><td><code>sum by (instance) (rate(http_requests_total[5m]))</code></td><td>Custom, suffix <code>req/s</code></td></tr>
+<tr><td>Targets down</td><td><code>count(up == 0) or vector(0)</code></td><td>Number</td></tr>
+</table>
+</div>
+
+<h3 id="display">Display</h3>
+<ul>
+<li><strong>Visualization</strong>
+<ul>
+<li><strong>Stat</strong>: one large value. Turn on <strong>Graph</strong> to show its trend below the value, over a <strong>Graph Range</strong> of 1, 6 or 24 hours.</li>
+<li><strong>Table</strong>: the series listed by name and value, largest first. The medium widget shows the top four next to the main value. A row's name is taken from the first label that exists out of <code>instance</code>, <code>pod</code>, <code>job</code>, <code>name</code>, <code>device</code>, <code>mountpoint</code>, <code>service</code>, <code>host</code> and <code>node</code>.</li>
+</ul>
+</li>
+<li><strong>Graph Color</strong>: Automatic (the app's color, which turns to the threshold's color when a threshold is crossed) or a fixed color: green, yellow, orange, red, blue or purple.</li>
+<li><strong>Unit</strong>: Number (shortened with k, M, G, T), % (0–100), % (ratio from 0 to 1), Bytes (KiB, MiB, GiB…), Seconds (ms, s, m, h, d), or Custom with your own suffix.</li>
+<li><strong>Decimal places</strong>: 0 to 4.</li>
+</ul>
+
+<h3 id="thresholds">Thresholds</h3>
+<p>Set <strong>Bad When</strong> to <strong>High</strong> (for example CPU usage) or <strong>Low</strong> (for example free disk space), then enter <strong>Warning</strong> and <strong>Critical</strong> values. When a value crosses one, the value and the graph change color: orange for Warning and red for Critical by default, and you can pick other colors for each panel. Enter thresholds in the query's raw units: for bytes, a number of bytes (10 GiB is <code>10737418240</code>); for a 0–1 ratio, a number between 0 and 1. Leave a field blank to skip that threshold.</p>
+<!-- Screenshot placeholder: panel editor with a query, the Run result and thresholds -->
+
+<h2 id="widgets">Adding widgets</h2>
+<p>Gaudget has one widget, <strong>Panel</strong>, which shows one panel. Add as many as you like and choose a different panel for each.</p>
+<ol>
+<li>Touch and hold the Home Screen (or the Lock Screen, then tap <strong>Customize</strong>) and tap <strong>+</strong> (or <strong>Add Widgets</strong>).</li>
+<li>Choose <strong>Gaudget</strong> and pick a size.</li>
+<li>Touch and hold the widget, tap <strong>Edit Widget</strong>, and choose a panel.</li>
+</ol>
+<div class="table">
+<table>
+<tr><th>Where</th><th>Size</th><th>What it shows</th></tr>
+<tr><td rowspan="2">Home Screen</td><td>Small</td><td>Panel name, the value, the graph (if on), the time of the last fetch, and a refresh button</td></tr>
+<tr><td>Medium</td><td>The same, plus the top four series for a Table panel</td></tr>
+<tr><td rowspan="3">Lock Screen</td><td>Circular</td><td>A ring gauge for % panels, or the value for other units</td></tr>
+<tr><td>Rectangular</td><td>Panel name, the value and the graph</td></tr>
+<tr><td>Inline</td><td>Panel name and the value, above the clock</td></tr>
+</table>
+</div>
+<p>Tapping a widget opens that panel in the app.</p>
+<!-- Screenshot placeholder: Lock Screen with circular and rectangular widgets -->
+
+<h2 id="refresh">How often values refresh</h2>
+<p>iOS decides when widgets update. Gaudget asks for a new value every 15 minutes, and in practice updates come roughly every 15 minutes to an hour. To fetch the latest value right away:</p>
+<ul>
+<li>Tap the <strong>refresh button</strong> (↻) on a Home Screen widget.</li>
+<li>Open the app. It fetches every panel when it opens or comes back to the foreground. You can also pull down on the Panels screen.</li>
+</ul>
+<p>When a fetch fails, the widget keeps showing the last good value in gray, with an orange warning mark next to its time. A value more than an hour old is marked "Outdated" in the same way.</p>
+
+<h2 id="free-paid">Free and paid</h2>
+<ul>
+<li><strong>Free:</strong> one panel on your own servers, with every feature. Demo panels don't count toward the limit, and you can add as many servers as you like.</li>
+<li><strong>Unlimited Panels:</strong> a one-time in-app purchase to add as many panels as you like. There is no subscription. Buy it in <strong>Settings → Unlimited Panels</strong>. The price is shown in your local currency.</li>
+<li><strong>Other devices:</strong> on another iPhone with the same Apple ID, tap <strong>Restore Purchases</strong> on the same screen.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table">
+<table>
+<tr><th>Message</th><th>What to check</th></tr>
+<tr><td>http:// works only for servers on your local network</td><td>Use <code>https://</code>, or reach the server by its IP address, a name without a dot, or a <code>.local</code> name.</td></tr>
+<tr><td>The response isn't from the Prometheus API</td><td>The URL should end just before <code>/api/v1</code>. Opening <code>&lt;your URL&gt;/api/v1/status/buildinfo</code> in a browser should return JSON.</td></tr>
+<tr><td>Authentication failed (HTTP 401 or 403)</td><td>Check the username, password or token. For Grafana Cloud, check that the token belongs to a service account with the Viewer role and that the data source UID is right.</td></tr>
+<tr><td>The request was sent to the Cloudflare Access sign-in page</td><td>Check the service token's Client ID and Secret, and that the Access application has a Service Auth policy that allows this token.</td></tr>
+<tr><td>Couldn't connect</td><td>Check that the iPhone can reach the server (for example, that you're on your home Wi-Fi or VPN), and that Local Network access is on for Gaudget in iOS Settings.</td></tr>
+<tr><td>The result is empty (no series)</td><td>The query returned nothing. Try it in Grafana or the Prometheus UI. Adding <code>or vector(0)</code> shows 0 instead of nothing.</td></tr>
+<tr><td>The free version includes 1 panel on your own servers</td><td>Buy Unlimited Panels to save more, or change the panel you already have. Demo panels don't count.</td></tr>
+</table>
+</div>
+
+<h2 id="privacy">Privacy</h2>
+<p>Gaudget talks only to the servers you add. It sends no data to anyone else, including the developer, and contains no analytics or advertising SDKs. Passwords, tokens and Cloudflare Access secrets are stored in your device's keychain and are sent only to the server they belong to. See the <a href="/en/#gaudget">privacy policy</a> for details.</p>
+
+<h2 id="feedback">Feedback and support</h2>
+<p>Send requests and bug reports through the <a href="https://tally.so/r/4a2Arr?app=Gaudget">feedback form</a>. In the app, <strong>Settings → Send Feedback</strong> opens the same form with the app version, iOS version and device model filled in.</p>
+
+<p class="meta">Prometheus is a trademark of The Linux Foundation. Gaudget is not affiliated with the Prometheus project.</p>
+</main>
+<footer>&copy; 2026 Masahiro Nomiya (nasa9084)</footer>
+</body>
+</html>

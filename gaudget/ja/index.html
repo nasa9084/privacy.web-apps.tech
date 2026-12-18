@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaudget の使い方 | web-apps.tech</title>
+<meta name="description" content="PromQL のクエリ結果を iPhone のホーム画面・ロック画面のウィジェットに表示するアプリ Gaudget の設定方法。">
+<link rel="alternate" hreflang="en" href="https://privacy.web-apps.tech/gaudget/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="/gaudget/" lang="en" hreflang="en">English</a></p>
+<h1>Gaudget の使い方</h1>
+<p class="meta">Gaudget 1.0 向け / 最終更新: 2026年12月19日</p>
+
+<p>Gaudget は、PromQL のクエリ結果を iPhone のホーム画面とロック画面のウィジェットに表示するアプリです。Prometheus、Grafana Cloud、Thanos、VictoriaMetrics、Mimir など、Prometheus 互換の HTTP API を持つサーバーにつながります。</p>
+
+<div class="summary">
+<p><a href="https://apps.apple.com/app/id6846468329">App Store で Gaudget を入手</a>（無料。買い切りのアプリ内課金あり）。iOS 17 以降で動きます。</p>
+</div>
+
+<h2 id="contents">目次</h2>
+<ul>
+<li><a href="#quick-start">はじめに</a></li>
+<li><a href="#servers">サーバーを追加する</a></li>
+<li><a href="#panels">パネルを作る</a></li>
+<li><a href="#widgets">ウィジェットを置く</a></li>
+<li><a href="#refresh">値が更新される間隔</a></li>
+<li><a href="#free-paid">無料版と有料版</a></li>
+<li><a href="#troubleshooting">うまくいかないとき</a></li>
+<li><a href="#privacy">プライバシー</a></li>
+<li><a href="#feedback">要望・不具合の報告</a></li>
+</ul>
+
+<h2 id="quick-start">はじめに</h2>
+<p>初めて起動すると、「デモ」サーバーとサンプルのパネル3つ（CPU使用率・ディスク空き・リクエスト/秒）が入っています。デモは通信しないので、サーバーをつなぐ前にウィジェットを試せます。</p>
+<ol>
+<li>サーバーを追加します: <strong>設定</strong>（歯車）→ <strong>サーバー</strong> → <strong>＋</strong>。</li>
+<li>パネルを追加します: パネルの画面で <strong>＋</strong> を押し、サーバーを選んで PromQL を入れ、<strong>試す</strong> で値を確かめます。</li>
+<li>ウィジェットを置きます: ホーム画面を長押し → <strong>＋</strong> → <strong>Gaudget</strong> を選び、置いたウィジェットを長押しして <strong>ウィジェットを編集</strong> でパネルを選びます。</li>
+</ol>
+<p>広い画面では、パネルとサーバーが左側に一緒に並び、それぞれの見出しの横に <strong>＋</strong> があります。</p>
+<!-- スクリーンショット: ホーム画面に小（Stat とグラフ）と中（Table）のウィジェット -->
+
+<h2 id="servers">サーバーを追加する</h2>
+<p><strong>設定 → サーバー</strong> を開いて <strong>＋</strong> を押します。パネルの編集中に、サーバーのメニューから <strong>新しいサーバーを追加…</strong> を選んでも追加できます。名前（例:「自宅」）を入れ、<strong>接続先</strong> でつなぎ方を選びます。</p>
+
+<h3 id="grafana-cloud">Grafana Cloud</h3>
+<p><strong>Grafana Cloud</strong> を選び、3つの欄を埋めます。Grafana のデータソースプロキシ経由で値を読むので、Prometheus のインスタンスIDやアクセスポリシーのトークンは要りません。</p>
+<div class="table">
+<table>
+<tr><th>欄</th><th>入れるもの</th></tr>
+<tr><td>スタック</td><td>スタックの名前（<code>.grafana.net</code> の前の部分）。<code>myname.grafana.net</code> やスタックの URL を貼っても読み取ります。</td></tr>
+<tr><td>データソースUID</td><td>Grafana で Prometheus のデータソースの設定画面（Connections → Data sources）を開いたときの URL の末尾です。URL ごと貼っても読み取ります。</td></tr>
+<tr><td>トークン</td><td>サービスアカウントのトークン。Grafana の <strong>Administration → Service accounts</strong> で <strong>Viewer</strong> のサービスアカウントを作り、トークンを追加します。<code>glsa_</code> で始まります。</td></tr>
+</table>
+</div>
+
+<h3 id="custom-url">Prometheus 互換のサーバー</h3>
+<p><strong>URLを入れる</strong> を選び、HTTP API の URL を <strong><code>/api/v1</code> の手前まで</strong> 入れます。Gaudget はその下の <code>/api/v1/query</code>・<code>/api/v1/query_range</code>・<code>/api/v1/status/buildinfo</code> を呼びます。<code>/api/v1</code> まで入った URL を貼ると、その部分は取り除かれます。</p>
+<div class="table">
+<table>
+<tr><th>サーバー</th><th>URL の例</th></tr>
+<tr><td>Prometheus</td><td><code>https://prometheus.example.com</code></td></tr>
+<tr><td>家の中の Prometheus（HTTP）</td><td><code>http://192.168.1.10:9090</code></td></tr>
+<tr><td>パスの下で公開しているとき</td><td><code>https://example.com/prometheus</code></td></tr>
+<tr><td>Grafana Cloud の Prometheus に直接</td><td><code>https://prometheus-prod-XX-….grafana.net/api/prom</code>（Basic認証で、インスタンスIDとアクセスポリシーのトークン）</td></tr>
+</table>
+</div>
+<p><strong>http:// について:</strong> HTTP でつなげるのはローカルネットワーク内のサーバーだけです（IP アドレス、<code>http://prometheus:9090</code> のようにドットのない名前、<code>.local</code> の名前）。ほかのホストには <code>https://</code> が必要です。家の中のサーバーに初めてつなぐと、iOS がローカルネットワークの使用を許可するか聞いてきます。許可しなかったときは、iOS の <strong>設定 → プライバシーとセキュリティ → ローカルネットワーク → Gaudget</strong> でオンにします。</p>
+
+<h4 id="auth">認証</h4>
+<ul>
+<li><strong>なし</strong>: 認証しません。</li>
+<li><strong>Basic認証</strong>: ユーザー名と、パスワードまたはトークン。</li>
+<li><strong>Bearerトークン</strong>: <code>Authorization: Bearer &lt;トークン&gt;</code> として送ります。</li>
+</ul>
+<p>サーバーを <strong>Cloudflare Access</strong> で守っているときは、Cloudflare Access のスイッチをオンにして、サービストークンの <strong>Client ID</strong> と <strong>Client Secret</strong> を入れます。<code>CF-Access-Client-Id</code> と <code>CF-Access-Client-Secret</code> のヘッダーで送られます。Basic認証や Bearerトークンと一緒に使えます。Access のポリシーに、このトークンを許可する Service Auth のルールが必要です。</p>
+
+<h4 id="test">接続を確かめる</h4>
+<p>保存する前に <strong>接続を確かめる</strong> を押します。<code>/api/v1/status/buildinfo</code> を読み、つながればサーバーのバージョンが、つながらなければその理由が表示されます。</p>
+
+<h2 id="panels">パネルを作る</h2>
+<p>パネルは、1つの PromQL と、その結果の見せ方の組み合わせです。パネルの画面で <strong>＋</strong> を押します。</p>
+
+<h3 id="query">クエリ</h3>
+<p>PromQL を入れて <strong>試す</strong> を押すと、今の値が表示されます。表示するのは結果の <strong>最初の系列</strong> なので、<code>sum(…)</code> や <code>avg(…)</code> のように1つの数値になるクエリが向いています。文字列を返すクエリは表示できません。</p>
+<p>例（node_exporter のメトリクスを使っています）:</p>
+<div class="table">
+<table>
+<tr><th>パネル</th><th>クエリ</th><th>単位</th></tr>
+<tr><td>CPU使用率</td><td><code>100 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100</code></td><td>%（0〜100）</td></tr>
+<tr><td>ディスクの空き</td><td><code>node_filesystem_avail_bytes{mountpoint="/"}</code></td><td>バイト</td></tr>
+<tr><td>インスタンスごとのリクエスト/秒</td><td><code>sum by (instance) (rate(http_requests_total[5m]))</code></td><td>自分で書く（後ろに付ける文字 <code>req/s</code>）</td></tr>
+<tr><td>落ちているターゲットの数</td><td><code>count(up == 0) or vector(0)</code></td><td>数値</td></tr>
+</table>
+</div>
+
+<h3 id="display">表示</h3>
+<ul>
+<li><strong>Visualization</strong>
+<ul>
+<li><strong>Stat</strong>: 値を大きく1つ表示します。<strong>Graph</strong> をオンにすると、値の下に推移のグラフを表示します。<strong>グラフの期間</strong> は1時間・6時間・24時間から選べます。</li>
+<li><strong>Table</strong>: 値の大きい系列から順に、名前と値を並べます。ミディアムのウィジェットで、大きな値の横に上位4つを表示します。行の名前は、<code>instance</code>・<code>pod</code>・<code>job</code>・<code>name</code>・<code>device</code>・<code>mountpoint</code>・<code>service</code>・<code>host</code>・<code>node</code> のうち、最初に見つかったラベルの値です。</li>
+</ul>
+</li>
+<li><strong>グラフの色</strong>: 自動（アプリの色で、しきい値を超えるとしきい値の色に変わる）か、緑・黄・オレンジ・赤・青・紫から選べます。</li>
+<li><strong>単位</strong>: 数値（k・M・G・T で短く表示）、%（0〜100）、%（0〜1の比率）、バイト（KiB・MiB・GiB…）、秒（ms・s・m・h・d）、自分で書く（後ろに付ける文字を指定）。</li>
+<li><strong>小数点以下の桁数</strong>: 0〜4桁。</li>
+</ul>
+
+<h3 id="thresholds">しきい値</h3>
+<p><strong>悪いのは</strong> で <strong>高いとき</strong>（CPU使用率など）か <strong>低いとき</strong>（ディスクの空きなど）を選び、<strong>注意</strong> と <strong>危険</strong> の値を入れます。値がしきい値を超えると、値とグラフの色が変わります。色は注意がオレンジ、危険が赤で、パネルごとに変えられます。しきい値はクエリの結果そのままの単位で入れます。バイトならバイト数（10 GiB は <code>10737418240</code>）、0〜1の比率なら0〜1の数です。空欄にした欄は使われません。</p>
+<!-- スクリーンショット: パネルの編集画面（クエリ、試した結果、しきい値） -->
+
+<h2 id="widgets">ウィジェットを置く</h2>
+<p>Gaudget のウィジェットは、パネルを1つ表示する <strong>パネル</strong> の1種類です。いくつでも置けて、それぞれに違うパネルを選べます。</p>
+<ol>
+<li>ホーム画面を長押しして <strong>＋</strong> を押します（ロック画面なら、長押しして <strong>カスタマイズ</strong> → <strong>ウィジェットを追加</strong>）。</li>
+<li><strong>Gaudget</strong> を選び、大きさを選びます。</li>
+<li>置いたウィジェットを長押しし、<strong>ウィジェットを編集</strong> でパネルを選びます。</li>
+</ol>
+<div class="table">
+<table>
+<tr><th>場所</th><th>大きさ</th><th>表示する内容</th></tr>
+<tr><td rowspan="2">ホーム画面</td><td>小</td><td>パネル名、値、グラフ（オンのとき）、最後に取得した時刻、更新ボタン</td></tr>
+<tr><td>中</td><td>小と同じ内容に加え、Table のパネルなら上位4系列</td></tr>
+<tr><td rowspan="3">ロック画面</td><td>円形</td><td>単位が % のパネルはリング状のゲージ、それ以外は値</td></tr>
+<tr><td>長方形</td><td>パネル名、値、グラフ</td></tr>
+<tr><td>1行</td><td>時計の上に、パネル名と値</td></tr>
+</table>
+</div>
+<p>ウィジェットを押すと、アプリでそのパネルが開きます。</p>
+<!-- スクリーンショット: ロック画面の円形と長方形のウィジェット -->
+
+<h2 id="refresh">値が更新される間隔</h2>
+<p>ウィジェットを更新するタイミングは iOS が決めます。Gaudget は15分ごとの更新を頼んでいて、実際にはおおむね15分〜1時間ごとに更新されます。すぐに最新の値を取りたいときは、次のどれかをします。</p>
+<ul>
+<li>ホーム画面のウィジェットの <strong>更新ボタン</strong>（↻）を押す。</li>
+<li>アプリを開く。開いたときと、アプリに戻ったときに全パネルを取り直します。パネルの画面を下に引いても取り直せます。</li>
+</ul>
+<p>取得に失敗したときは、最後に取れた値を灰色で表示し、時刻の横にオレンジの警告マークを付けます。1時間以上前の値も「古い値」として同じように表示します。</p>
+
+<h2 id="free-paid">無料版と有料版</h2>
+<ul>
+<li><strong>無料版:</strong> 自分のサーバーのパネル1つまで、すべての機能を使えます。デモのパネルは数に入りません。サーバーはいくつでも追加できます。</li>
+<li><strong>パネル無制限:</strong> 一度買うとパネルをいくつでも登録できる、買い切りのアプリ内課金です。毎月の支払いはありません。<strong>設定 → パネル無制限</strong> から買えます。価格はお住まいの国の通貨で表示されます。</li>
+<li><strong>ほかの端末:</strong> 同じ Apple ID のほかの iPhone では、同じ画面の <strong>購入を復元</strong> を押します。</li>
+</ul>
+
+<h2 id="troubleshooting">うまくいかないとき</h2>
+<div class="table">
+<table>
+<tr><th>表示されるメッセージ</th><th>確かめること</th></tr>
+<tr><td>http:// はローカルネットワーク内のサーバーだけで使えます</td><td><code>https://</code> を使うか、IP アドレス・ドットのない名前・<code>.local</code> の名前でサーバーを指定します。</td></tr>
+<tr><td>PrometheusのAPIではない応答です</td><td>URL が <code>/api/v1</code> の手前で終わっているか確かめます。ブラウザーで <code>&lt;入れたURL&gt;/api/v1/status/buildinfo</code> を開くと JSON が返るはずです。</td></tr>
+<tr><td>認証に失敗しました (HTTP 401・403)</td><td>ユーザー名・パスワード・トークンを確かめます。Grafana Cloud なら、トークンが Viewer のサービスアカウントのものか、データソースUIDが正しいかを確かめます。</td></tr>
+<tr><td>Cloudflare Access のログイン画面に転送されました</td><td>サービストークンの Client ID と Secret、Access のアプリケーションにこのトークンを許可する Service Auth のポリシーがあるかを確かめます。</td></tr>
+<tr><td>接続できませんでした</td><td>iPhone からサーバーに届くか（家の Wi-Fi や VPN につないでいるかなど）と、iOS の設定で Gaudget のローカルネットワークがオンになっているかを確かめます。</td></tr>
+<tr><td>結果が空です（系列が0件）</td><td>クエリが何も返していません。Grafana や Prometheus の画面で試します。<code>or vector(0)</code> を足すと、何もないときに0を表示します。</td></tr>
+<tr><td>無料版で使えるのは、自分のサーバーのパネル1つまでです</td><td>もっと保存するには「パネル無制限」を買うか、今あるパネルを書き換えます。デモのパネルは数に入りません。</td></tr>
+</table>
+</div>
+
+<h2 id="privacy">プライバシー</h2>
+<p>Gaudget が通信するのは、あなたが登録したサーバーだけです。開発者を含め、ほかの誰にもデータを送りません。解析や広告の SDK も入っていません。パスワード・トークン・Cloudflare Access のシークレットは端末のキーチェーンに保存し、そのサーバーにだけ送ります。詳しくは <a href="/#gaudget">プライバシーポリシー</a> をご覧ください。</p>
+
+<h2 id="feedback">要望・不具合の報告</h2>
+<p>要望や不具合の報告は <a href="https://tally.so/r/4a2Arr?app=Gaudget">フィードバックのフォーム</a> で受け付けています。アプリの <strong>設定 → フィードバックを送る</strong> から開くと、アプリのバージョン・iOS のバージョン・機種名が自動で入ります。</p>
+
+<p class="meta">Prometheus は The Linux Foundation の商標です。Gaudget は Prometheus プロジェクトとは関係ありません。</p>
+</main>
+<footer>&copy; 2026 Masahiro Nomiya (nasa9084)</footer>
+</body>
+</html>
